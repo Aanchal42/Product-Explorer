@@ -139,14 +139,83 @@ select {
   gap: 20px;
 }
 
-/* Product card */
+/* Product card layout */
 .product-card {
+  display: flex;
+  flex-direction: column;
   background-color: #f4f2fa;
   border: 1px solid #a7b2e6;
+  border-radius: 8px;
   padding: 16px;
-  border-radius: 6px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   transition: background-color 0.3s, border-color 0.3s;
+}
+
+@media (min-width: 600px) {
+  .product-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+
+.app.dark .product-card {
+  background-color: #2a2a2a;
+  border-color: #444;
+}
+
+/* Image box */
+.product-image-box {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e7e2f3;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.product-image {
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+}
+
+/* Details box */
+.product-details {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #2d3c67;
+}
+
+.product-details h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.product-details p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.product-details button {
+  align-self: start;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background-color: #688cca;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.product-details button:hover {
+  background-color: #496d9c;
 }
 
 .app.dark .product-card {
@@ -154,13 +223,22 @@ select {
   border-color: #444;
 }
 
-/* Product image */
-.product-image {
-  width: 100%;
-  height: 160px;
-  object-fit: contain;
-  margin-bottom: 12px;
+.app.dark .product-image-box {
+  background-color: #333;
 }
+
+.app.dark .product-details {
+  color: #fff;
+}
+
+.app.dark .product-details button {
+  background-color: #442222;
+}
+
+.app.dark .product-details button:hover {
+  background-color: #663333;
+}
+
 
 /* Favorite button */
 .product-card button {

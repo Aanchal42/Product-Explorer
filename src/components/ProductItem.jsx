@@ -3,13 +3,17 @@ function ProductItem({ product, favorites, onToggleFavorite }) {
 
   return (
     <div className="product-card">
-      <img src={product.thumbnail} alt={product.title} className="product-image" />
-      <h3>{product.title}</h3>
-      <p>💰 ₹{product.price}</p>
-      <p>⭐ {product.rating}</p>
-      <button onClick={() => onToggleFavorite(product)}>
-        {isFavorite ? '💔 Remove' : '❤️ Add to Favorites'}
-      </button>
+      <div className="product-image-box">
+        <img src={product.thumbnail} alt={product.title} className="product-image" />
+      </div>
+      <div className="product-details">
+        <h3>{product.title}</h3>
+        <p>💰 ₹{product.price}</p>
+        <p>⭐ {product.rating}</p>
+        <button onClick={() => onToggleFavorite(product)}>
+          {isFavorite ? '💔 Remove' : '❤️ Add to Favorites'}
+        </button>
+      </div>
     </div>
   );
 }
