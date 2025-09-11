@@ -1,21 +1,25 @@
-// src/components/CategoryFilter.jsx
-import React from 'react';
-export default function CategoryFilter({ categories, selected, onSelect }) {
+import { useEffect, useState } from 'react';
+
+function CategoryFilter({ onSelect }) {
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch('https://dummyjson.com/products/categories')
+      .then(res => res.json())
+      .then(data => setCategories(data));
+  }, []);
+
   return (
-    <div>
-      <h3>Categories</h3>
-      <ul style={{listStyle:'none', paddingLeft:0}}>
-        {categories.map(cat => (
-          <li key={cat}>
-            <button
-              onClick={() => onSelect(cat)}
-              style={{fontWeight: cat === selected ? 'bold' : 'normal', margin:'4px 0'}}
-            >
-              {cat}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <select
+      className="border p-2 rounded w-full md:w-64"
+      onChange={(e) => onSelect(e.target.value)}
+    >
+      <option value="">All Categories</option>
+      {categories.map(cat => (
+        <option key={cat} value={cat}>{cat}</option>
+      ))}
+    </select>
   );
 }
+
+export default CategoryFilter;

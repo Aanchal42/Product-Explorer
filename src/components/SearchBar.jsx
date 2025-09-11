@@ -1,13 +1,12 @@
-// src/components/SearchBar.jsx
-import React from 'react';
-export default function SearchBar({ value, onChange }) {
+function SearchBar({ onSearch }) {
   return (
     <input
-      aria-label="Search products"
+      type="text"
       placeholder="Search products..."
-      value={value}
-      onChange={e => onChange(e.target.value)}
-      style={{padding:'8px',minWidth:'220px'}}
+      className="border p-2 rounded w-full md:w-64"
+      onChange={(e) => onSearch(e.target.value)}
     />
   );
 }
+
+export default SearchBar;

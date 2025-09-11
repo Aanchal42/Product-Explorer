@@ -1,85 +1,59 @@
-// src/App.jsx
-import React, { useEffect, useState } from 'react';
-import { fetchProducts, fetchCategories } from './api';
+import { useEffect, useState } from 'react';
 import SearchBar from './components/SearchBar';
 import CategoryFilter from './components/CategoryFilter';
 import ProductList from './components/ProductList';
-import useDebounce from './hooks/useDebounce';
 
-export default function App() {
+function App() {
   const [products, setProducts] = useState([]);
-  const [filtered, setFiltered] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [category, setCategory] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const [q, setQ] = useState('');
-  const debQ = useDebounce(q, 300);
-  const [category, setCategory] = useState('all');
+  const fetchProducts = async () => {
+    setLoading(true);
+    setError('');
+    let url = 'https://dummyjson.com/products';
 
-  // favorites from localStorage
-  const [favorites, setFavorites] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('favorites') || '[]'); }
-    catch { return []; }
-  });
-
-  useEffect(() => {
-    async function init() {
-      setLoading(true);
-      try {
-        const cats = await fetchCategories();         // categories array
-        setCategories(['all', ...cats]);
-        const res = await fetchProducts({ limit: 100 }); // fetch all
-        setProducts(res.products || []);
-        setError(null);
-      } catch (err) {
-        setError(err.message || 'Failed to load');
-      } finally {
-        setLoading(false);
-      }
+    if (searchQuery) {
+      url = `https://dummyjson.com/products/search?q=${searchQuery}`;
+    } else if (category) {
+      url = `https://dummyjson.com/products/category/${category}`;
     }
-    init();
-  }, []);
 
-  // filter logic (runs when debounced search or category changes or products change)
-  useEffect(() => {
-    const qLower = (debQ || '').trim().toLowerCase();
-    let current = products;
-    if (category && category !== 'all') {
-      current = current.filter(p => p.category === category);
-    }
-    if (qLower) {
-      current = current.filter(p => p.title.toLowerCase().includes(qLower));
-    }
-    setFiltered(current);
-  }, [products, debQ, category]);
+     try {
+  const res = await fetch(url);
+  const data = await res.json();
+  console.log('API response:', data); // Debug log
 
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-  }, [favorites]);
-
-  const toggleFavorite = (id) => {
-    setFavorites(prev => prev.includes(id) ? prev.filter(x=>x!==id) : [...prev, id]);
+  if (data && Array.isArray(data.products)) {
+    setProducts(data.products);
+  } else {
+    setProducts([]);
+    setError('No products found.');
+  }
+} catch (err) {
+  console.error('Fetch error:', err); // Debug log
+  setError('Failed to fetch products.');
+}
   };
-  
-  if (loading) return <div>Loading products…</div>;
-  if (error) return <div style={{color:'red'}}>Error: {error}</div>;
+
+  useEffect(() => {
+    fetchProducts();
+  }, [searchQuery, category]);
 
   return (
-    <div className="app">
-      <header>
-        <h1>Product Explorer</h1>
-        <SearchBar value={q} onChange={setQ} />
-      </header>
-
-      <aside>
-        <CategoryFilter categories={categories} selected={category} onSelect={setCategory} />
-      </aside>
-
-      <main>
-        <ProductList products={filtered} favorites={favorites} onToggleFav={toggleFavorite} />
-      </main>
+    <div className="min-h-screen bg-gray-100 p-4">
+      <h1 className="text-3xl font-bold text-center mb-6">🛍️ Product Explorer</h1>
+      <div className="flex flex-col md:flex-row gap-4 justify-center mb-6">
+        <SearchBar onSearch={setSearchQuery} />
+        <CategoryFilter onSelect={setCategory} />
+      </div>
+      {loading && <p className="text-center">Loading...</p>}
+      {error && <p className="text-center text-red-500">{error}</p>}
+      <ProductList products={products} />
     </div>
   );
 }
 
+export default App;

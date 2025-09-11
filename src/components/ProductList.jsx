@@ -1,14 +1,17 @@
-// src/components/ProductList.jsx
-import React from 'react';
 import ProductItem from './ProductItem';
 
-export default function ProductList({ products, favorites, onToggleFav }) {
-  if (!products.length) return <div>No products found.</div>;
+function ProductList({ products }) {
+  if (!products || products.length === 0) {
+    return <p className="text-center text-gray-500">No products found.</p>;
+  }
+
   return (
-    <div className="grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:16}}>
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       {products.map(p => (
-        <ProductItem key={p.id} product={p} isFav={favorites.includes(p.id)} onToggleFav={() => onToggleFav(p.id)} />
+        <ProductItem key={p.id} product={p} />
       ))}
     </div>
   );
 }
+
+export default ProductList;
