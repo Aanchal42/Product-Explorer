@@ -1,3 +1,240 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Base styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #e7e2f3; /* snuff */
+  color: #2d3c67; /* rhino */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app.dark {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #a7b2e6; /* dull lavender */
+  padding: 16px 20px;
+  border-bottom: 2px solid #496d9c; /* kashmir blue */
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.app.dark .site-header {
+  border-color: #444;
+  background-color: #222;
+}
+
+.title {
+  color: #2d3c67;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Theme toggle button */
+.toggle-btn {
+  padding: 8px 16px;
+  background-color: #688cca; /* danube */
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toggle-btn:hover {
+  background-color: #496d9c;
+}
+
+.app.dark .toggle-btn {
+  background-color: #444;
+  color: #fff;
+}
+
+.app.dark .toggle-btn:hover {
+  background-color: #555;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  align-items: center;
+  background-color: #f4f2fa;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #d4cdea;
+}
+
+@media (min-width: 768px) {
+  .controls {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* View toggle */
+.view-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.view-toggle button {
+  padding: 8px 16px;
+  border: none;
+  background-color: #d4cdea;
+  color: #2d3c67;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.view-toggle button:hover:not(:disabled) {
+  background-color: #c2b9e0;
+}
+
+.view-toggle button:disabled {
+  background-color: #bbb;
+  cursor: default;
+}
+
+/* Status messages */
+.status {
+  text-align: center;
+}
+
+.status.error {
+  color: red;
+}
+
+/* Inputs */
+input,
+select {
+  padding: 8px;
+  border: 1px solid #a7b2e6;
+  border-radius: 4px;
+  width: 250px;
+  background-color: #f4f2fa;
+  color: #2d3c67;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Product card */
+.product-card {
+  background-color: #f4f2fa;
+  border: 1px solid #a7b2e6;
+  padding: 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.app.dark .product-card {
+  background-color: #2a2a2a;
+  border-color: #444;
+}
+
+/* Product image */
+.product-image {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* Favorite button */
+.product-card button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background-color: #688cca;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.product-card button:hover {
+  background-color: #496d9c;
+}
+
+.app.dark .product-card button {
+  background-color: #442222;
+  border-color: #aa4444;
+  color: #fff;
+}
+
+.app.dark .product-card button:hover {
+  background-color: #663333;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: none;
+  background-color: #a7b2e6;
+  color: #2d3c67;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.pagination button:hover {
+  background-color: #688cca;
+  color: #fff;
+}
+
+.app.dark .pagination button {
+  background-color: #555;
+  color: #fff;
+}
+
+.app.dark .pagination button:hover {
+  background-color: #666;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #a7b2e6;
+  border-top: 2px solid #496d9c;
+  margin-top: 40px;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #2d3c67;
+  border-radius: 8px;
+}
+
+.app.dark .site-footer {
+  border-color: #444;
+  color: #aaa;
+  background-color: #222;
+}

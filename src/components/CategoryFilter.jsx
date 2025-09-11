@@ -6,16 +6,18 @@ function CategoryFilter({ onSelect }) {
   useEffect(() => {
     fetch('https://dummyjson.com/products/categories')
       .then(res => res.json())
-      .then(data => setCategories(data));
+      .then(data => {
+        const categoryNames = Array.isArray(data)
+          ? data.map(cat => typeof cat === 'string' ? cat : cat.slug || cat.name)
+          : [];
+        setCategories(categoryNames);
+      });
   }, []);
 
   return (
-    <select
-      className="border p-2 rounded w-full md:w-64"
-      onChange={(e) => onSelect(e.target.value)}
-    >
+    <select onChange={(e) => onSelect(e.target.value)}>
       <option value="">All Categories</option>
-      {categories.map(cat => (
+      {categories.map((cat) => (
         <option key={cat} value={cat}>{cat}</option>
       ))}
     </select>

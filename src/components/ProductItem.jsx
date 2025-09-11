@@ -1,10 +1,15 @@
-function ProductItem({ product }) {
+function ProductItem({ product, favorites, onToggleFavorite }) {
+  const isFavorite = favorites.some((fav) => fav.id === product.id);
+
   return (
-    <div className="border rounded p-4 shadow hover:shadow-lg transition">
-      <img src={product.thumbnail} alt={product.title} className="w-full h-40 object-cover mb-2" />
-      <h3 className="text-lg font-semibold">{product.title}</h3>
+    <div className="product-card">
+      <img src={product.thumbnail} alt={product.title} className="product-image" />
+      <h3>{product.title}</h3>
       <p>💰 ₹{product.price}</p>
       <p>⭐ {product.rating}</p>
+      <button onClick={() => onToggleFavorite(product)}>
+        {isFavorite ? '💔 Remove' : '❤️ Add to Favorites'}
+      </button>
     </div>
   );
 }
